@@ -1,4 +1,4 @@
 Welcome to the Django-Tutorial wiki!
 
-[[Setup Environment]]
+[[Setup Environment]]  
 [[Start new Project]]
