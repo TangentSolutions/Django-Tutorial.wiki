@@ -1,5 +1,3 @@
-## Setup the environment
-
 > Make sure you have pip and virtualenv installed
 
 ### Install pip and virtualenv
