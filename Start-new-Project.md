@@ -4,8 +4,7 @@ Follow the below and [The Django Tutorial](https://docs.djangoproject.com/en/1.9
 
     django-admin.py startproject tangeneer . 
     
-> tangeneer all lowercase
-
+> tangeneer all lowercase  
 > note the . at the end: so it creates it in the current directory   
 
 ### Start a new app within the project
