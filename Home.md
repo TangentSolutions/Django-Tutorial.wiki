@@ -1,5 +1,6 @@
 Welcome to the Django-Tutorial wiki!
 
-[[Setup Environment]]  
-[[Start new Project]]  
-[[Setup Models]]
+1. [[Setup Environment]]  
+1. [[Start new Project]]  
+1. [[Write first View]]
+1. [[Setup Models]]
