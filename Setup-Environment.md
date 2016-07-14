@@ -34,9 +34,21 @@ Run the following command to activate the environment
 
     source env/bin/activate
     
-Add the env to the .gitignore file
+Add the env to the .gitignore file and some other basics
 
-    echo "/env" > .gitignore
+    /env
+    *.pyc
+    *.pyo
+    .installed.cfg
+    bin
+    develop-eggs
+    dist
+    downloads
+    eggs
+    parts
+    src/*.egg-info
+    lib
+    lib64
 
 ### Install required packages using pip
 
