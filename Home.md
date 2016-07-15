@@ -6,3 +6,4 @@ Welcome to the Django-Tutorial wiki!
 1. [[Using Templates]]
 1. [[Setup Models]]
 1. [[Setup Admin]]
+1. [[Import Export Data]]
