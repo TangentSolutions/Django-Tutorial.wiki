@@ -8,3 +8,8 @@ Follow the below and [The Django Tutorial](https://docs.djangoproject.com/en/1.9
 ### Start a new app within the project
 
     python manage.py startapp hr
+
+### Run the application
+
+    python manage.py migrate
+    python manage.py runserver
