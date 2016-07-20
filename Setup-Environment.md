@@ -22,6 +22,13 @@ virtualenv is a tool to create isolated Python environments.
     
 ### Create a virtual environment
 
+Start by creating a new folder and cc into that folder. Or clone from github.
+
+    mkdir django-tutorial
+    cd django-tutorial
+
+If you did not clone a project from GitHub then use `git init` to initialise it.
+
 Create an environment using `virtualenv`. 
 
     virtualenv env
@@ -54,7 +61,8 @@ Add the env to the .gitignore file and some other basics
 
 Create a file called `requirements.txt` and add the following packages to it
 
-    Django
+    django==1.9
+    psycopg2
     
 Run the following command to recursively `pip install` every package in the file
 
