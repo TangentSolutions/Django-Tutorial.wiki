@@ -9,7 +9,7 @@ virtualenv is a tool to create isolated Python environments.
 #### Mac Users
 
 	sudo easy_install pip
-    sudo pip virtualenv
+    sudo pip install virtualenv
     
 #### Linux Users
 
