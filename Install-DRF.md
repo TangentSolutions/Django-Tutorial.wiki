@@ -20,3 +20,12 @@ Open up the `tangeneer/settings.py` file and add the following to `INSTALLED_APP
 'rest_framework',
 'rest_framework_swagger',
 ```
+
+By default we are going to only allow administrators to view the api that we are creating so we add the following `REST_FRAMEWORK` settings
+
+```
+REST_FRAMEWORK = {
+    'DEFAULT_PERMISSION_CLASSES': ('rest_framework.permissions.IsAdminUser',),
+    'PAGE_SIZE': 10
+}
+```
