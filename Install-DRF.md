@@ -30,4 +30,4 @@ REST_FRAMEWORK = {
 }
 ```
 
-[Next: Add First Views for Authentication]([Add First Views for Authentication])
+[Next: Add First Views for Authentication](Add First Views for Authentication)
