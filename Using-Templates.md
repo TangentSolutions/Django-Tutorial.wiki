@@ -101,3 +101,4 @@ Modify the `hr/templates/hr/detail.html` file to use the `base.html` template
 {% endblock %}
 ```
 
+[Next: Setup Models](Setup Models)
