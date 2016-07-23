@@ -68,3 +68,5 @@ Run the following command to recursively `pip install` every package in the file
 
     pip install -r requirements.txt
 
+
+[Next: Start new Project](Start new Project)
