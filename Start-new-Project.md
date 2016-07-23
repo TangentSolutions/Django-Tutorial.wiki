@@ -13,3 +13,5 @@ Follow the below and [The Django Tutorial](https://docs.djangoproject.com/en/1.9
 
     python manage.py migrate
     python manage.py runserver
+
+[Next: Write first View](Write first View)
