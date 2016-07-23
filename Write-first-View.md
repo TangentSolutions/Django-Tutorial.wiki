@@ -43,3 +43,5 @@ urlpatterns = [
 	url(r'^admin/', admin.site.urls),
 ]
 ```
+
+[Next: Using Templates](Using Templates)
