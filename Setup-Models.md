@@ -65,3 +65,5 @@ Once you happy with the migrations created, run them
 ### Navigate to the admin site
 
     http://127.0.0.1:8000/admin/
+
+[Next: Setup Admin](Setup Admin)
