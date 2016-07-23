@@ -29,3 +29,5 @@ REST_FRAMEWORK = {
     'PAGE_SIZE': 10
 }
 ```
+
+[Next: Add First Views for Authentication]([[Add First Views for Authentication]])
