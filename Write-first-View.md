@@ -44,4 +44,9 @@ urlpatterns = [
 ]
 ```
 
+With the above setup you can visit the following urls:
+
+    http://127.0.0.1:8000/hr/
+    http://127.0.0.1:8000/hr/1/
+
 [Next: Using Templates](Using Templates)
