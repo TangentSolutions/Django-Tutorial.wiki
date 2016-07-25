@@ -1,7 +1,10 @@
 
 ### Add some Serializers
 
-First up we're going to define some serializers. Let's create a new module named `hr/serializers.py` that we'll use for our data representations.
+First up we're going to define some serializers. 
+> Serializers allow complex data such as querysets and model instances to be converted to native Python datatypes that can then be easily rendered into `JSON`, `XML` or other content types. Serializers also provide deserialization, allowing parsed data to be converted back into complex types, after first validating the incoming data.
+
+Let's create a new module named `hr/serializers.py` that we'll use for our data representations.
 
 ```
 from django.contrib.auth.models import User, Group
@@ -20,7 +23,9 @@ class GroupSerializer(serializers.HyperlinkedModelSerializer):
         fields = ('url', 'name')
 ```
 
-### Add some Views
+### Add Viewsets
+
+> A viewset holds a set of related views in a single class. A viewset provides actions such as `.list()` and `.create()`
 
 Add the following code to the `hr/views.py` file
 
