@@ -13,4 +13,4 @@ Welcome to the Django-Tutorial wiki!
 ### Django Rest Framework (DRF)
 
 1. [[Install DRF]]
-1. [[Add First Views for Authentication]]
+1. [[Add First Views for Models]]
