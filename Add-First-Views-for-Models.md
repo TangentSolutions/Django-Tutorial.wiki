@@ -89,6 +89,43 @@ url(r'^api-auth/', include('rest_framework.urls', namespace='rest_framework'))
 
     python manage.py runserver
 
+You should see something like this:
+
+```json
+{
+    "tasks": "http://127.0.0.1:8000/tasks/",
+    "skills": "http://127.0.0.1:8000/skills/",
+    "jobs": "http://127.0.0.1:8000/jobs/"
+}
+```
+
+And when you click on the jobs url 'http://127.0.0.1:8000/jobs/'
+
+```json
+{
+    "count": 1,
+    "next": null,
+    "previous": null,
+    "results": [
+        {
+            "id": 1,
+            "title": "PHP Integration",
+            "description": "Integrate some work",
+            "mission": "Be the best integrator",
+            "category": "frontend",
+            "location": "Midrand, Johannesburg",
+            "posted": "2016-07-15",
+            "created": "2016-07-15T12:45:39.327000Z",
+            "is_active": true,
+            "tasks": 1,
+            "skills": [
+                1
+            ]
+        }
+    ]
+}
+```
+
 ### Setup end points for `User` and `Group`
 
 While we are here, we may as well setup the authentication end points.
