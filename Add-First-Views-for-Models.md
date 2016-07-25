@@ -7,50 +7,65 @@ First up we're going to define some serializers.
 Let's create a new module named `hr/serializers.py` that we'll use for our data representations.
 
 ```
-from django.contrib.auth.models import User, Group
 from rest_framework import serializers
+from hr.models import *
 
-
-class UserSerializer(serializers.HyperlinkedModelSerializer):
+class TaskSerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
-        model = User
-        fields = ('url', 'username', 'email', 'groups')
+        model = Task
 
-
-class GroupSerializer(serializers.HyperlinkedModelSerializer):
+class SkillSerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
-        model = Group
-        fields = ('url', 'name')
+        model = Skill
+
+class JobSerializer(serializers.HyperlinkedModelSerializer):
+    class Meta:
+        model = Job
+
 ```
 
 ### Add Viewsets
+
+Now that you have your serialization defined, setup your `ViewSets`
 
 > A viewset holds a set of related views in a single class. A viewset provides actions such as `.list()` and `.create()`
 
 Add the following code to the `hr/views.py` file
 
 ```
-from django.contrib.auth.models import User, Group
-from rest_framework import viewsets
 from serializers import *
+from models import *
+```
 
-class UserViewSet(viewsets.ModelViewSet):
-    """
-    API endpoint that allows users to be viewed or edited.
-    """
-    queryset = User.objects.all().order_by('-date_joined')
-    serializer_class = UserSerializer
+and 
 
-class GroupViewSet(viewsets.ModelViewSet):
+```
+class TaskViewSet(viewsets.ModelViewSet):
     """
-    API endpoint that allows groups to be viewed or edited.
+    API endpoint that allows tasks to be viewed or edited.
     """
-    queryset = Group.objects.all()
-    serializer_class = GroupSerializer
+    queryset = Task.objects.all()
+    serializer_class = TaskSerializer
+
+class SkillViewSet(viewsets.ModelViewSet):
+    """
+    API endpoint that allows tasks to be viewed or edited.
+    """
+    queryset = Skill.objects.all()
+    serializer_class = SkillSerializer
+
+class JobViewSet(viewsets.ModelViewSet):
+    """
+    API endpoint that allows tasks to be viewed or edited.
+    """
+    queryset = Job.objects.all()
+    serializer_class = JobSerializer
 
 ```
 
 ### Update your urls
+
+Now we can direct the urls of our ViewSets
 
 Open the `tangeneer/urls.py` file and add in this code
 
@@ -61,8 +76,9 @@ from hr import views
 and 
 ```
 router = routers.DefaultRouter()
-router.register(r'users', views.UserViewSet)
-router.register(r'groups', views.GroupViewSet)
+router.register(r'tasks', views.TaskViewSet)
+router.register(r'skills', views.SkillViewSet)
+router.register(r'jobs', views.JobViewSet)
 ```
 and
 ```
