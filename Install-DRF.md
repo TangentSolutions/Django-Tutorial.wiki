@@ -15,12 +15,13 @@ Run the pip installs for these packages
 ```sh
 Error: pg_config executable not found.
 ```
-It probably means you do not have python development tools installed  
-On OSX:  
+It probably means that psycopg2 cannot be installed.  
+To fix this:  
+> On OSX:  
 ```sh
 brew install postgresql
 ```
-On Linux:
+> On Linux:
 ```sh
 sudo apt-get install libpq-dev python-dev
 ```
