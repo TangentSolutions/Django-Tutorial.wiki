@@ -6,6 +6,9 @@ git reset --hard 8ccc192aa69d81c371918025ba0e1b0d0bc32685
 virtualenv env
 source env/bin/activate
 pip install -r requirements.txt
+python manage.py migrate
+python manage.py loaddata hr/data/initial.json
+python manage.py createsuperuser #Follow prompts for passwords etc.
 python manage.py serve
 ```
 
@@ -17,5 +20,7 @@ python manage.py serve
 git reset --hard 8ccc192aa69d81c371918025ba0e1b0d0bc32685
 virtualenv **YOUR_ENV_NAME**
 source **YOUR_ENV_NAME**/bin/activate
+python manage.py migrate
+python manage.py loaddata hr/data/initial.json
 python manage.py serve
 ```
