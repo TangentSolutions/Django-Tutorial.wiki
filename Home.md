@@ -12,5 +12,6 @@ Welcome to the Django-Tutorial wiki!
 
 ### Django Rest Framework (DRF)
 
+1. [[Getting on the same page]]
 1. [[Install DRF]]
 1. [[Add First Views for Models]]
