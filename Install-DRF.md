@@ -11,6 +11,20 @@ Run the pip installs for these packages
 
     pip install -r requirements.txt
 
+##### If you get an error from pip like
+```sh
+Error: pg_config executable not found.
+```
+It probably means you do not have python development tools installed  
+On OSX:  
+```sh
+brew install postgresql
+```
+On Linux:
+```sh
+sudo apt-get install libpq-dev python-dev
+```
+
 ### Add the packages to you project
 
 Open up the `tangeneer/settings.py` file and add the following to `INSTALLED_APPS`
