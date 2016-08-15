@@ -1,4 +1,4 @@
-### Add some Serializers
+### Add Serializers
 
 First we're going to define some serializers. 
 > Serializers allow complex data such as querysets and model instances to be converted to native Python datatypes that can then be easily rendered into `JSON`, `XML` or other content types. Serializers also provide deserialization, allowing parsed data to be converted back into complex types, after first validating the incoming data.
@@ -10,6 +10,7 @@ Let's create a new module named `hr/serializers.py` that we'll use for our data 
 ```
 from rest_framework import serializers
 from hr.models import *
+from django.contrib.auth.models import User, Group
 
 
 class TaskSerializer(serializers.ModelSerializer):
@@ -25,6 +26,18 @@ class SkillSerializer(serializers.ModelSerializer):
 class JobSerializer(serializers.ModelSerializer):
     class Meta:
         model = Job
+
+
+class UserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ('url', 'username', 'email', 'groups')
+
+
+class GroupSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Group
+        fields = ('url', 'name')
 ```
 
 ### Add Viewsets
@@ -35,7 +48,7 @@ Now that you have your serializers defined, setup your `ViewSets`
 
 Update `hr/views.py` file to contain
 
-```
+```python
 from rest_framework import viewsets
 from django.http import HttpResponse
 from django.shortcuts import render
@@ -66,6 +79,22 @@ class JobViewSet(viewsets.ModelViewSet):
     """
     queryset = Job.objects.all()
     serializer_class = JobSerializer
+
+
+class UserViewSet(viewsets.ModelViewSet):
+    """
+    API endpoint that allows users to be viewed or edited.
+    """
+    queryset = User.objects.all().order_by('-date_joined')
+    serializer_class = UserSerializer
+
+
+class GroupViewSet(viewsets.ModelViewSet):
+    """
+    API endpoint that allows groups to be viewed or edited.
+    """
+    queryset = Group.objects.all()
+    serializer_class = GroupSerializer
 
 # Keep old views 
 def index(request):
@@ -109,6 +138,8 @@ router = routers.DefaultRouter()
 router.register(r'tasks', views.TaskViewSet)
 router.register(r'skills', views.SkillViewSet)
 router.register(r'jobs', views.JobViewSet)
+router.register(r'users', views.UserViewSet)
+router.register(r'groups', views.GroupViewSet)
 
 urlpatterns = [
     # Add our Rest Router to our Urls
@@ -155,7 +186,9 @@ Vary: Accept
 {
     "tasks": "http://127.0.0.1:8000/tasks/",
     "skills": "http://127.0.0.1:8000/skills/",
-    "jobs": "http://127.0.0.1:8000/jobs/"
+    "jobs": "http://127.0.0.1:8000/jobs/",
+    "users": "http://127.0.0.1:8000/users/",
+    "groups": "http://127.0.0.1:8000/groups/"
 }
 ```
 And when you click on the jobs url 'http://127.0.0.1:8000/jobs/'
@@ -185,4 +218,4 @@ And when you click on the jobs url 'http://127.0.0.1:8000/jobs/'
 }
 ```
 
-We have now created API endpoints for our Models. Next we will add some endpoints for Authentication Items.
+We have now created API endpoints for our Models.
