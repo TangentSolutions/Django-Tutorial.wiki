@@ -24,3 +24,8 @@ Welcome to the Django-Tutorial wiki!
 
 1. [[Prepare Environment for Swagger|3.0 Preparing For Swagger]]
 1. [[Swagger|3.1 Swagger]]
+
+## Django General Guides
+
+1. [[Listing Related Model Objects]]
+1. [[Using Images]]
